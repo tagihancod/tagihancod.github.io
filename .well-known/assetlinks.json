@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.podsprinter.app",
+      "sha256_cert_fingerprints": [
+        "36:EB:49:25:E5:EA:0E:7F:D1:39:EE:64:DF:C6:05:1B:FD:ED:11:DC:F1:12:27:C8:EC:EE:51:0B:E0:C4:B4:70"
+      ]
+    }
+  }
+]
