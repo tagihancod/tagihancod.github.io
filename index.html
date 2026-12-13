@@ -88,10 +88,14 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-align:
   if (hp.indexOf("0") === 0) hp = "62" + hp.slice(1);
   else if (hp.indexOf("8") === 0) hp = "62" + hp;
 
-  var pesan = "Assalamualaikum " + d.n + ", saya membantu kurir J&T" + (d.d ? " " + d.d : "") +
-    " menagih pembayaran " + paket + " paket sebesar " + rp + ".";
-  if (d.no) pesan += "\n\nPembayaran bisa transfer ke " + (d.b ? d.b + " " : "") + d.no + (d.an ? " a.n. " + d.an : "") + ".";
-  pesan += " Terima kasih.";
+  // Template sama dengan tagihan pribadi di aplikasi POD.
+  var jam = new Date().getHours();
+  var salam = jam >= 4 && jam <= 10 ? "Pagi" : jam >= 11 && jam <= 14 ? "Siang" : jam >= 15 && jam <= 17 ? "Sore" : "Malam";
+  var pesan = "Selamat " + salam + ",\n\nKami dari J&T Express.\n\n" +
+    "Kami ingin mengingatkan bahwa masih terdapat tagihan yang belum diselesaikan.\n\n" +
+    "Nama : " + d.n + "\n\nNominal Tagihan :\n*" + rp + "*\n";
+  if (d.no) pesan += "\nSilakan melakukan pembayaran ke:\n\n" + (d.b || "") + "\n" + d.no + "\nA/N *" + (d.an || "") + "*\n";
+  pesan += "\n\nMohon kesediaannya untuk menyelesaikan tagihan tersebut.\n\nTerima kasih.";
 
   $("wa").href = "https://wa.me/" + hp + "?text=" + encodeURIComponent(pesan);
   $("tel").href = "tel:+" + hp;
