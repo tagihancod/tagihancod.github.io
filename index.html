@@ -56,7 +56,13 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-align:
     while (b64.length % 4) b64 += "=";
     var bin = atob(b64), bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    d = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+    var teks = new TextDecoder("utf-8").decode(bytes);
+    if (teks.charAt(0) === "{") d = JSON.parse(teks); // format lama
+    else {
+      var f = teks.split("|");
+      d = { n: f[0] || "", h: f[1] || "", r: Number(f[2] || 0), p: Number(f[3] || 1),
+            d: f[4] || "", b: f[5] || "", no: f[6] || "", an: f[7] || f[4] || "" };
+    }
   } catch (e) { return; }
   if (!d || !d.n) return;
 
